@@ -42,6 +42,7 @@ To permit access to the ProgreSQL's database edit `/var/lib/pgsql/data/pg_hba.co
 
     host <data base> <user name> 127.0.0.1/32 md5
 
-For this to take effect a restart _(TODO: Replace with config reload)_ of PostgeSQL is required, with the command:
+For this to take effect a reload PostgeSQL Configuration, with the command:
 
-    sudo systemctl restart postgresql.service
+    su - postgres
+    /usr/bin/pg_ctl reload
