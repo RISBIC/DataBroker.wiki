@@ -13,8 +13,8 @@ Use this guide to setup the DataBroker and WebPortal on WildFly 8.
   ```
 
 2. Setup JBoss Home
+  N.B. If you skipped 1. Change this to the directory of your WildFly installation.
   ```bash
-  # If you skipped 1. Change this to the directory of your WildFly installation.
   export JBOSS_HOME=/opt/wildfly-8.1.0.Final
   ```
 
