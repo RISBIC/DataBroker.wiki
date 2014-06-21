@@ -19,10 +19,10 @@
   wget http://jdbc.postgresql.org/download/postgresql-9.3-1101.jdbc3.jar
   ```
 
-4. Create file $JBOSS_HOME/modules/org/postgresql/main/module.xml with the following content
+4. Create module.xml for postgres resource.
 
   ```
-  cat > file.tmp <<'_EOF' 
+  cat > $JBOSS_HOME/modules/org/postgresql/main/module.xml <<'_EOF' 
   <?xml version="1.0" encoding="UTF-8"?>
   <module xmlns="urn:jboss:module:1.0" name="org.postgresql">
       <resources>
@@ -36,6 +36,9 @@
 5. Add the following datasources and driver to the standalone config file:   $JBOSS_HOME/standalone/configuration/standalone.xml file.
 
   N.B. Be sure to change the username and password to your postgres username and password.
+
+  N.B. Indentation has been left in the XML below so you are able to copy and paste.
+
   ```xml
                 <datasource jndi-name="java:jboss/datasources/PostgresDS" pool-name="PostgresDS">
                     <connection-url>jdbc:postgresql://localhost:5432/jboss</connection-url>
