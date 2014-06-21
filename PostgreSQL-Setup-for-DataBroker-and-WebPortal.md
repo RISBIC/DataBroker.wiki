@@ -27,16 +27,16 @@ The command inputs are:
     Enter name of role to add: <user name>
     Shall the new role be a superuser? (y/n) y
 
+To create a PostgreSQL data base, issue the following commands:
+
+    sudo -u postgres createdb <data base>
+
 To set the user password and privilages _(TODO: check)_:
 
     sudo -u postgres psql
     ALTER ROLE <user name> WITH PASSWORD '<password>';
     GRANT ALL PRIVILEGES ON DATABASE <data base> TO <user name>;
     \q
-
-To create a PostgreSQL data base, issue the following commands:
-
-    sudo -u postgres createdb <data base>
 
 To permit access to the ProgreSQL's database edit `/var/lib/pgsql/data/pg_hba.conf` and add the line _(TODO: FIX)_:
 
