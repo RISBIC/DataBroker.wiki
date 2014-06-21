@@ -35,4 +35,10 @@ To set the user password:
 
 To create a PostgreSQL data base, issue the following commands:
 
-    sudo -u postgres createdb <Data Base Name>
+    sudo -u postgres createdb <data base name>
+
+To permit access to the ProgreSQL's database edit `/var/lib/pgsql/data/pg_hba.conf` and add the line:
+
+    host <data base name> <user name> 127.0.0.1/32 md5
+
+
