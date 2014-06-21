@@ -6,20 +6,20 @@
   rm -f wildfly-8.1.0.Final.zip
   ```
 
-  2. Setup JBoss Home
+2. Setup JBoss Home
   ```
   # If you skipped 1. Change this to the directory of your WildFly installation.
   export JBOSS_HOME=/opt/wildfly-8.1.0.Final
   ```
 
-  3. Setup Postgresql Data Source
+3. Setup Postgresql Data Source
   ```bash
   mkdir -p $JBOSS_HOME/modules/org/postgresql/main
   cd $JBOSS_HOME/modules/org/postgresql/main
   wget http://jdbc.postgresql.org/download/postgresql-9.3-1101.jdbc3.jar
   ```
 
-  4. Create file $JBOSS_HOME/modules/org/postgresql/main/module.xml with the following content
+4. Create file $JBOSS_HOME/modules/org/postgresql/main/module.xml with the following content
 
   ```
   cat > file.tmp <<'_EOF' 
@@ -33,7 +33,7 @@
   _EOF
   ```
 
-  5. Add the following datasources and driver to the standalone config file:   $JBOSS_HOME/standalone/configuration/standalone.xml file.
+5. Add the following datasources and driver to the standalone config file:   $JBOSS_HOME/standalone/configuration/standalone.xml file.
 
   N.B. Be sure to change the username and password to your postgres username and password.
   ```xml
