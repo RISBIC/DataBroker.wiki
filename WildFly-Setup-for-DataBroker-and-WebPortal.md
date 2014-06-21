@@ -52,8 +52,8 @@ Use this guide to setup the DataBroker and WebPortal on WildFly 8.
   N.B. Indentation has been left in the XML below so you are able to copy and paste.
 
   ```xml
-                <datasource jndi-name="java:jboss/datasources/PostgresDS" pool-name="PostgresDS">
-                    <connection-url>jdbc:postgresql://localhost:5432/jboss</connection-url>
+                <datasource jndi-name="java:jboss/datasources//PostgreSQLDS" pool-name="PostgresDS">
+                    <connection-url>jdbc:postgresql://localhost:5432/databroker</connection-url>
                     <driver-class>org.postgresql.Driver</driver-class>
                     <driver>postgresql-jdbc4</driver>
                     <pool>
