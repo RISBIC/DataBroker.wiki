@@ -2,6 +2,8 @@
 
 Use this guide to setup the DataBroker and WebPortal on WildFly 8.
 
+### Steps
+
 1. Download WildFly, Unzip (Skip this step if you already have WildFly installed)
   ```bash
   cd /opt/
