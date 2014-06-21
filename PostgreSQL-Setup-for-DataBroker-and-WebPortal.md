@@ -27,6 +27,12 @@ The command inputs are:
     Enter name of role to add: <user name>
     Shall the new role be a superuser? (y/n) y
 
-To create a PostgreSQL
+To set the user password:
+
+    sudo -u postgres psql
+    ALTER ROLE <user name> WITH PASSWORD '<password>';
+    \q
+
+To create a PostgreSQL data base, issue the following commands:
 
     sudo -u postgres createdb <Data Base Name>
