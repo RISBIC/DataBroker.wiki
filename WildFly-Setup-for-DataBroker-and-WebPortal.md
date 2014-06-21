@@ -7,7 +7,7 @@
   ```
 
 2. Setup JBoss Home
-  ```
+  ```bash
   # If you skipped 1. Change this to the directory of your WildFly installation.
   export JBOSS_HOME=/opt/wildfly-8.1.0.Final
   ```
@@ -21,7 +21,7 @@
 
 4. Create module.xml for postgres resource.
 
-  ```
+  ```bash
   cat > $JBOSS_HOME/modules/org/postgresql/main/module.xml <<'_EOF' 
   <?xml version="1.0" encoding="UTF-8"?>
   <module xmlns="urn:jboss:module:1.0" name="org.postgresql">
