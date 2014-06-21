@@ -33,7 +33,12 @@
   _EOF
   ```
 
-5. Add the following datasources and driver to the standalone config file:   $JBOSS_HOME/standalone/configuration/standalone.xml file.
+5. Add the following datasources and driver to the standalone config file:   
+
+  Add the XML Content Below to the following file:
+  ```bash
+  $JBOSS_HOME/standalone/configuration/standalone.xml file.
+  ```
 
   N.B. Be sure to change the username and password to your postgres username and password.
 
