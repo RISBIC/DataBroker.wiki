@@ -35,7 +35,7 @@
 
 5. Add the following datasources and driver to the standalone config file:   
 
-  Add the XML Content Below to the following file:
+  Add the XML Content Below to datasources and drivers section of the standalone xml file:
   ```bash
   $JBOSS_HOME/standalone/configuration/standalone.xml file.
   ```
