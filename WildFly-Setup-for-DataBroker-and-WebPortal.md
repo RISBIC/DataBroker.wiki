@@ -1,4 +1,4 @@
-# DataBroker + WebPortal on WildFly 8.
+## DataBroker + WebPortal on WildFly 8.
 
 Use this guide to setup the DataBroker and WebPortal on WildFly 8.
 
