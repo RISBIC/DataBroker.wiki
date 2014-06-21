@@ -36,8 +36,8 @@ _EOF
 
 5. Add the following datasources and driver to the standalone config file: $JBOSS_HOME/standalone/configuration/standalone.xml file.
 
-# N.B. Be sure to change the username and password to your postgres username and password.
-```xml
+  N.B. Be sure to change the username and password to your postgres username and password.
+  ```xml
                 <datasource jndi-name="java:jboss/datasources/PostgresDS" pool-name="PostgresDS">
                     <connection-url>jdbc:postgresql://localhost:5432/jboss</connection-url>
                     <driver-class>org.postgresql.Driver</driver-class>
@@ -55,8 +55,8 @@ _EOF
                         <check-valid-connection-sql>SELECT 1</check-valid-connection-sql>
                     </validation>
                 </datasource>
-```
+  ```
 
-```xml
+  ```xml
                     <driver name="postgresql-jdbc4" module="org.postgresql"/>
-```
+  ```
