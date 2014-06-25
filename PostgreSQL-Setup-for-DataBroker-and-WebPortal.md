@@ -40,7 +40,7 @@ To set the user password and privilages _(TODO: check)_:
 
 To permit access to the ProgreSQL's database edit `/var/lib/pgsql/data/pg_hba.conf` and add the line _(TODO: FIX)_:
 
-    host <data base> <user name> 127.0.0.1/32 md5
+    host <data base> <user name> 127.0.0.1/32 password
 
 For this to take effect a reload PostgeSQL Configuration, with the command:
 
