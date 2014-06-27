@@ -49,7 +49,7 @@ https://github.com/arjuna-technologies/DataBroker/wiki/PostgreSQL-Setup-for-Data
 
   Add the XML Content Below to datasources and drivers section of the standalone xml file:
   ```bash
-  $JBOSS_HOME/standalone/configuration/standalone.xml file.
+  $JBOSS_HOME/standalone/configuration/standalone.xml
   ```
 
   N.B. Be sure to change the username and password to your postgres username and password.
@@ -57,7 +57,7 @@ https://github.com/arjuna-technologies/DataBroker/wiki/PostgreSQL-Setup-for-Data
   N.B. Indentation has been left in the XML below so you are able to copy and paste.
 
   ```xml
-                <datasource jndi-name="java:jboss/datasources//PostgreSQLDS" pool-name="PostgresDS">
+                <datasource jndi-name="java:jboss/datasources/PostgreSQLDS" pool-name="PostgresDS">
                     <connection-url>jdbc:postgresql://localhost:5432/databroker</connection-url>
                     <driver-class>org.postgresql.Driver</driver-class>
                     <driver>postgresql-jdbc4</driver>
