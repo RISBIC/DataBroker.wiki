@@ -1,7 +1,7 @@
 WebPortal Security Setup (Notes)
 ================================
 
-``xml
+``` xml
 <security-domain name="DataBrokerWebPortalRealm" cache-type="default">
     <authentication>
         <login-module code="org.jboss.security.auth.spi.DatabaseServerLoginModule" flag="required">
@@ -11,5 +11,5 @@ WebPortal Security Setup (Notes)
         </login-module>
     </authentication>
 </security-domain>
-``
+```
 
