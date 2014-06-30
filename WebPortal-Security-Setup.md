@@ -6,10 +6,14 @@ WebPortal Security Setup (Notes)
     <authentication>
         <login-module code="org.jboss.security.auth.spi.DatabaseServerLoginModule" flag="required">
             <module-option name="dsJndiName" value="java:jboss/datasources/PostgreSQLDS"/>
-            <module-option name="principalsQuery" value="SELECT password FROM  WHERE DBWP_Prinicipals username = ?"/>
-            <module-option name="rolesQuery" value="select rolename, rolegroup from DBWP_Roles where username = ?"/>
+            <module-option name="principalsQuery" value="SELECT password FROM DBWP_Users WHERE username = ?"/>
+            <module-option name="rolesQuery" value="SELECT rolename, rolegroup FROM DBWP_Roles WHERE username = ?"/>
         </login-module>
     </authentication>
 </security-domain>
 ```
 
+``` sql
+CREATE TABLE DBWP_Users (username VARCHAR(64) PRIMARY KEY, passwd VARCHAR(64));
+CREATE TABLE DBWP_Roles (username VARCHAR(64), rolename VARCHAR(32), rolegroup VARCHAR(32));
+```
