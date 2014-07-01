@@ -8,6 +8,8 @@ WebPortal Security Setup (Notes)
             <module-option name="dsJndiName" value="java:jboss/datasources/PostgreSQLDS"/>
             <module-option name="principalsQuery" value="SELECT password FROM DBWP_Users WHERE username = ?"/>
             <module-option name="rolesQuery" value="SELECT rolename, rolegroup FROM DBWP_Roles WHERE username = ?"/>
+            <module-option name="hashAlgorithm" value="SHA-512"/>
+            <module-option name="hashEncoding" value="hex"/>
         </login-module>
     </authentication>
 </security-domain>
