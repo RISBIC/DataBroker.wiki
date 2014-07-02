@@ -16,6 +16,6 @@ WebPortal Security Setup (Notes)
 ```
 
 ``` sql
-CREATE TABLE DBWP_Users (username VARCHAR(64) PRIMARY KEY, passwd VARCHAR(64));
+CREATE TABLE DBWP_Users (username VARCHAR(64) PRIMARY KEY, password VARCHAR(64));
 CREATE TABLE DBWP_Roles (username VARCHAR(64), rolename VARCHAR(32), rolegroup VARCHAR(32));
 ```
