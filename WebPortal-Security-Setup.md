@@ -10,6 +10,7 @@ WebPortal Security Setup (Notes)
             <module-option name="rolesQuery" value="SELECT rolename, rolegroup FROM DBWP_Roles WHERE username = ?"/>
             <module-option name="hashAlgorithm" value="SHA-512"/>
             <module-option name="hashEncoding" value="hex"/>
+            <module-option name="unauthenticatedIdentity">guest</module-option>
         </login-module>
     </authentication>
 </security-domain>
