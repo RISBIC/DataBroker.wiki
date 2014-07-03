@@ -20,3 +20,7 @@ WebPortal Security Setup (Notes)
 CREATE TABLE DBWP_Users (username VARCHAR(64) PRIMARY KEY, password VARCHAR(64));
 CREATE TABLE DBWP_Roles (username VARCHAR(64), rolename VARCHAR(32), rolegroup VARCHAR(32));
 ```
+
+``` sql
+INSERT INTO dbwp_roles VALUES('guest', 'guest', 'Roles');
+```
