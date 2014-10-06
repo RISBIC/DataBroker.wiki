@@ -5,3 +5,6 @@ Welcome to the DataBroker wiki!
 
 Untested
 * [WildFly Setup for DataBroker and WebPortal](wiki/WildFly Setup for DataBroker and WebPortal)
+
+Notes
+* [WebPortal Security Setup](wiki/WebPortal Security Setup)

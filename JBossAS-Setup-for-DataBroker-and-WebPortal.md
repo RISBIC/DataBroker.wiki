@@ -1,11 +1,20 @@
 # JBossAS Setup for DataBroker and WebPortal
 
-_Notes only not finished_
+_Not finished_
 
-Need JBossAS-7.1.1
+Use this guide to setup the DataBroker and WebPortal on JBossAS-7.1.1
 
-Create the file (and required directories) `modules/org/postgresql/main/module.xml` within content:
+## Prerequisite
 
+Before continuing, please follow the guide below to set up Postgres database:
+
+https://github.com/arjuna-technologies/DataBroker/wiki/PostgreSQL-Setup-for-DataBroker-and-WebPortal
+
+##Steps
+
+1. Create the file (and required directories) `modules/org/postgresql/main/module.xml` with content:
+
+  ```xml
     <?xml version="1.0" encoding="UTF-8"?>
     
     <module xmlns="urn:jboss:module:1.1" name="org.postgresql">
@@ -18,15 +27,25 @@ Create the file (and required directories) `modules/org/postgresql/main/module.x
             <module name="javax.servlet.api" optional="true"/>
         </dependencies>
     </module>
+  ```
 
-Get and copy `postgresql-9.2-1003.jdbc4.jar` to ...
+2. Get and copy `postgresql-9.2-1003.jdbc4.jar` to `modules/org/postgresql/main`:
 
-Create 'Management User'
+  ```bash
+  mkdir -p $JBOSS_HOME/modules/org/postgresql/main
+  cd $JBOSS_HOME/modules/org/postgresql/main
+  wget http://jdbc.postgresql.org/download/postgresql-9.2-1003.jdbc4.jar
+  ```
 
-    bin/add-user.sh
+3. Create 'Management User' by running:
 
-Add to a 'standalone/configuration/standalone-full.xml':
+  ```xml
+  bin/add-user.sh
+  ```
 
+4. Create a data source `PostgrSQLDS` by adding to a 'standalone/configuration/standalone-full.xml' the following sections (replacing `your username` and `your password`):
+
+  ```xml
                 <xa-datasource jndi-name="java:jboss/datasources/PostgreSQLDS" pool-name="Metadata" use-ccm="false">
                     <xa-datasource-property name="ServerName">
                         localhost
@@ -45,8 +64,8 @@ Add to a 'standalone/configuration/standalone-full.xml':
                         <wrap-xa-resource>false</wrap-xa-resource>
                     </xa-pool>
                     <security>
-                        <user-name>ncc</user-name>
-                        <password>nccp</password>
+                        <user-name>your username</user-name>
+                        <password>your password</password>
                     </security>
                     <validation>
                         <validate-on-match>false</validate-on-match>
@@ -56,13 +75,37 @@ Add to a 'standalone/configuration/standalone-full.xml':
                         <share-prepared-statements>false</share-prepared-statements>
                     </statement>
                 </xa-datasource>
+  ```
 
-                    <driver name="postgresql" module="org.postgresql">
+  ```xml
+                   <driver name="postgresql" module="org.postgresql">
                         <xa-datasource-class>org.postgresql.xa.PGXADataSource</xa-datasource-class>
                     </driver>
+  ```
 
-            <virtual-server name="default-host" enable-welcome-root="false">
+  ```xml
+           <virtual-server name="default-host" enable-welcome-root="false">
+  ```
 
-Run JBossAS:
+5. Create a realm `DataBrokerWebPortalRealm` by adding to a 'standalone/configuration/standalone-full.xml' the following sections:
 
-    bin/standalone.sh -c standalone-full.xml
+  ``` xml
+  <security-domain name="DataBrokerWebPortalRealm" cache-type="default">
+      <authentication>
+          <login-module code="org.jboss.security.auth.spi.DatabaseServerLoginModule" flag="required">
+              <module-option name="dsJndiName" value="java:jboss/datasources/PostgreSQLDS"/>
+              <module-option name="principalsQuery" value="SELECT password FROM DBWP_Users WHERE username = ?"/>
+              <module-option name="rolesQuery" value="SELECT rolename, rolegroup FROM DBWP_Roles WHERE username = ?"/>
+              <module-option name="hashAlgorithm" value="SHA-512"/>
+              <module-option name="hashEncoding" value="hex"/>
+              <module-option name="unauthenticatedIdentity" value="guest"/>
+          </login-module>
+      </authentication>
+  </security-domain>
+  ```
+
+6. Run JBossAS:
+
+  ```xml
+  bin/standalone.sh -c standalone-full.xml
+  ```
