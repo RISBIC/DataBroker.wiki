@@ -1,0 +1,26 @@
+# Deploying the DataBroker and WebPortal
+
+## Prerequisite
+
+Get the DataBroker and WebPortal source:
+
+```bash
+git clone https://github.com/arjuna-technologies/DataBroker.git
+```
+
+## On Wildfly
+
+Build and deploy the DataBroker and WebPortal:
+
+```bash
+mvn -Dwildfly.username="my username" -Dwildfly.password="my password" \
+    -Dwildfly.hostname="my hostname" -P wildfly clean install
+```
+## On JBossAS
+
+Build and deploy the DataBroker and WebPortal:
+
+```bash
+mvn -Dwildfly.username="my username" -Dwildfly.password="my password" \
+    -Dwildfly.hostname="my hostname" -P jbossas clean install
+```
