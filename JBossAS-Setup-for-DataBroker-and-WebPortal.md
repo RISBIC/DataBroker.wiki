@@ -39,11 +39,9 @@ https://github.com/arjuna-technologies/DataBroker/wiki/PostgreSQL-Setup-for-Data
 
 3. Create 'Management User' by running:
 
-
   ```bash
   bin/add-user.sh
   ```
-
 4. Create a data source `PostgrSQLDS` by adding to a 'standalone/configuration/standalone-full.xml' the following sections (replacing `your username` and `your password`):
 
   ```xml
@@ -86,33 +84,29 @@ https://github.com/arjuna-technologies/DataBroker/wiki/PostgreSQL-Setup-for-Data
 
 5. Disable welcome root content by changing `true` to `false` in the `virtual-server` line:
 
-
   ```xml
            <virtual-server name="default-host" enable-welcome-root="false">
   ```
 
 6. Create a realm `DataBrokerWebPortalRealm` by adding to a 'standalone/configuration/standalone-full.xml' the following sections:
 
-
-  ``` xml
-  <security-domain name="DataBrokerWebPortalRealm" cache-type="default">
-      <authentication>
-          <login-module code="org.jboss.security.auth.spi.DatabaseServerLoginModule" flag="required">
-              <module-option name="dsJndiName" value="java:jboss/datasources/PostgreSQLDS"/>
-              <module-option name="principalsQuery" value="SELECT password FROM DBWP_Users WHERE username = ?"/>
-              <module-option name="rolesQuery" value="SELECT rolename, rolegroup FROM DBWP_Roles WHERE username = ?"/>
-              <module-option name="hashAlgorithm" value="SHA-512"/>
-              <module-option name="hashEncoding" value="hex"/>
-              <module-option name="unauthenticatedIdentity" value="guest"/>
-          </login-module>
-      </authentication>
-  </security-domain>
-  ```
+   ``` xml
+   <security-domain name="DataBrokerWebPortalRealm" cache-type="default">
+       <authentication>
+           <login-module code="org.jboss.security.auth.spi.DatabaseServerLoginModule" flag="required">
+               <module-option name="dsJndiName" value="java:jboss/datasources/PostgreSQLDS"/>
+               <module-option name="principalsQuery" value="SELECT password FROM DBWP_Users WHERE username = ?"/>
+               <module-option name="rolesQuery" value="SELECT rolename, rolegroup FROM DBWP_Roles WHERE username = ?"/>
+               <module-option name="hashAlgorithm" value="SHA-512"/>
+               <module-option name="hashEncoding" value="hex"/>
+               <module-option name="unauthenticatedIdentity" value="guest"/>
+           </login-module>
+       </authentication>
+   </security-domain>
+   ```
 
 7. Run JBossAS:
-
 
    ```bash
    bin/standalone.sh -c standalone-full.xml
    ```
-
