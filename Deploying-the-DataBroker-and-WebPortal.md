@@ -10,7 +10,7 @@ git clone https://github.com/arjuna-technologies/DataBroker.git
 
 ## On Wildfly
 
-Build and deploy the DataBroker and WebPortal
+Build and deploy the DataBroker and WebPortal:
 
 ```bash
 mvn -Dwildfly.username="my username" -Dwildfly.password="my password" \
@@ -18,7 +18,7 @@ mvn -Dwildfly.username="my username" -Dwildfly.password="my password" \
 ```
 ## On JBossAS
 
-Build and deploy the DataBroker and WebPortal
+Build and deploy the DataBroker and WebPortal:
 
 ```bash
 mvn -Dwildfly.username="my username" -Dwildfly.password="my password" \
