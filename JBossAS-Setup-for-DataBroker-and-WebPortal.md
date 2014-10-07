@@ -1,6 +1,6 @@
 # JBossAS Setup for DataBroker and WebPortal
 
-_Not finished_
+_Not tested_
 
 Use this guide to setup the DataBroker and WebPortal on JBossAS-7.1.1
 
@@ -15,18 +15,18 @@ https://github.com/arjuna-technologies/DataBroker/wiki/PostgreSQL-Setup-for-Data
 1. Create the file (and required directories) `modules/org/postgresql/main/module.xml` with content:
 
   ```xml
-    <?xml version="1.0" encoding="UTF-8"?>
-    
-    <module xmlns="urn:jboss:module:1.1" name="org.postgresql">
-        <resources>
-            <resource-root path="postgresql-9.2-1003.jdbc4.jar"/>
-        </resources>
-        <dependencies>
-            <module name="javax.api"/>
-            <module name="javax.transaction.api"/>
-            <module name="javax.servlet.api" optional="true"/>
-        </dependencies>
-    </module>
+  <?xml version="1.0" encoding="UTF-8"?>
+
+  <module xmlns="urn:jboss:module:1.1" name="org.postgresql">
+      <resources>
+          <resource-root path="postgresql-9.2-1003.jdbc4.jar"/>
+      </resources>
+      <dependencies>
+          <module name="javax.api"/>
+          <module name="javax.transaction.api"/>
+          <module name="javax.servlet.api" optional="true"/>
+      </dependencies>
+  </module>
   ```
 
 2. Get and copy `postgresql-9.2-1003.jdbc4.jar` to `modules/org/postgresql/main`:
@@ -39,8 +39,9 @@ https://github.com/arjuna-technologies/DataBroker/wiki/PostgreSQL-Setup-for-Data
 
 3. Create 'Management User' by running:
 
-    bin/add-user.sh
-
+  ```bash
+  bin/add-user.sh
+  ```
 4. Create a data source `PostgrSQLDS` by adding to a 'standalone/configuration/standalone-full.xml' the following sections (replacing `your username` and `your password`):
 
   ```xml
@@ -76,15 +77,18 @@ https://github.com/arjuna-technologies/DataBroker/wiki/PostgreSQL-Setup-for-Data
   ```
 
   ```xml
-                   <driver name="postgresql" module="org.postgresql">
+                    <driver name="postgresql" module="org.postgresql">
                         <xa-datasource-class>org.postgresql.xa.PGXADataSource</xa-datasource-class>
                     </driver>
   ```
 
+5. Disable welcome root content by changing `true` to `false` in the `virtual-server` line:
+
   ```xml
            <virtual-server name="default-host" enable-welcome-root="false">
   ```
-5. Create a realm `DataBrokerWebPortalRealm` by adding to a 'standalone/configuration/standalone-full.xml' the following sections:
+
+6. Create a realm `DataBrokerWebPortalRealm` by adding to a 'standalone/configuration/standalone-full.xml' the following sections:
 
    ``` xml
    <security-domain name="DataBrokerWebPortalRealm" cache-type="default">
@@ -101,8 +105,8 @@ https://github.com/arjuna-technologies/DataBroker/wiki/PostgreSQL-Setup-for-Data
    </security-domain>
    ```
 
-6. Run JBossAS:
+7. Run JBossAS:
 
-   ```xml
+   ```bash
    bin/standalone.sh -c standalone-full.xml
    ```
