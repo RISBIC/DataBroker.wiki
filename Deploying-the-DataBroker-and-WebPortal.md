@@ -10,6 +10,8 @@ git clone https://github.com/arjuna-technologies/DataBroker.git
 
 ## On Wildfly
 
+Ensure that the commented out parts of the file `pom.xml`, `control-ws/pom.xml`, `metadata-ws/pom.xml` and `webportal-comms/pom.xml` are appropriate for Wildfly.
+
 Build and deploy the DataBroker and WebPortal:
 
 ```bash
@@ -17,6 +19,8 @@ mvn -Dwildfly.username="my username" -Dwildfly.password="my password" \
     -Dwildfly.hostname="my hostname" -P wildfly clean install
 ```
 ## On JBossAS
+
+Ensure that the commented out parts of the file `pom.xml`, `control-ws/pom.xml`, `metadata-ws/pom.xml` and `webportal-comms/pom.xml` are appropriate for JBossAS.
 
 Build and deploy the DataBroker and WebPortal:
 
