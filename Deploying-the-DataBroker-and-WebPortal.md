@@ -4,9 +4,9 @@
 
 Before continuing, please follow the guide below to set up Postgres database and set up for WildFly or JBossAS:
 
-* [PostgreSQL Setup for DataBroker and WebPortal](wiki/PostgreSQL Setup for DataBroker and WebPortal)
-* [JBossAS Setup for DataBroker and WebPortal](wiki/JBossAS Setup for DataBroker and WebPortal)
-* [WildFly Setup for DataBroker and WebPortal](wiki/WildFly Setup for DataBroker and WebPortal)
+* [PostgreSQL Setup for DataBroker and WebPortal](PostgreSQL Setup for DataBroker and WebPortal)
+* [JBossAS Setup for DataBroker and WebPortal](JBossAS Setup for DataBroker and WebPortal)
+* [WildFly Setup for DataBroker and WebPortal](WildFly Setup for DataBroker and WebPortal)
 
 ## On Wildfly
 
