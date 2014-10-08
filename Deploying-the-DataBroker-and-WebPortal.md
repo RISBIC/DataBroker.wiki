@@ -2,6 +2,12 @@
 
 ## Prerequisite
 
+Before continuing, please follow the guide below to set up Postgres database and set up for WildFly or JBossAS:
+
+* https://github.com/arjuna-technologies/DataBroker/wiki/PostgreSQL-Setup-for-DataBroker-and-WebPortal
+* https://github.com/arjuna-technologies/DataBroker/wiki/JBossAS-Setup-for-DataBroker-and-WebPortal
+* https://github.com/arjuna-technologies/DataBroker/wiki/WildFly-Setup-for-DataBroker-and-WebPortal
+
 Get the DataBroker and WebPortal source:
 
 ```bash
