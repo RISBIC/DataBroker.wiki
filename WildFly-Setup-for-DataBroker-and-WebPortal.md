@@ -1,13 +1,13 @@
-## DataBroker + WebPortal on WildFly 8.
+# DataBroker + WebPortal on WildFly 8.
 
 Use this guide to setup the DataBroker and WebPortal on WildFly 8.
 
-### Prerequisite
+## Prerequisite
 Before continuing, please follow the guide below to set up Postgres database:
 
-https://github.com/arjuna-technologies/DataBroker/wiki/PostgreSQL-Setup-for-DataBroker-and-WebPortal
+* [PostgreSQL Setup for DataBroker and WebPortal](PostgreSQL Setup for DataBroker and WebPortal)
 
-### Steps
+## Steps
 
 1. Download WildFly, Unzip (Skip this step if you already have WildFly installed)
   ```bash
