@@ -28,7 +28,7 @@ Before continuing, please follow the guide below to set up Postgres database:
   ```bash
   mkdir -p $JBOSS_HOME/modules/org/postgresql/main
   cd $JBOSS_HOME/modules/org/postgresql/main
-  wget http://jdbc.postgresql.org/download/postgresql-9.3-1101.jdbc3.jar
+  wget http://jdbc.postgresql.org/download/postgresql-9.2-1004.jdbc4.jar
   ```
 
 4. Create module.xml for postgres resource.
@@ -38,7 +38,7 @@ Before continuing, please follow the guide below to set up Postgres database:
   <?xml version="1.0" encoding="UTF-8"?>
   <module xmlns="urn:jboss:module:1.0" name="org.postgresql">
       <resources>
-          <resource-root path="postgresql-9.3-1101.jdbc3.jar"/>
+          <resource-root path="postgresql-9.2-1004.jdbc4.jar"/>
       </resources>
       <dependencies><module name="javax.api"/></dependencies>
   </module>
