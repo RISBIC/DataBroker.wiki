@@ -38,6 +38,6 @@ Ensure that the commented out parts of the file `pom.xml`, `control-ws/pom.xml`,
 Build and deploy the DataBroker and WebPortal:
 
 ```bash
-mvn -Dwildfly.username="my username" -Djboss-as.password="my password" \
-    -Dwildfly.hostname="my hostname" -P jbossas clean install
+mvn -Djboss-as.username="my username" -Djboss-as.password="my password" \
+    -Djboss-as.hostname="my hostname" -P jbossas clean install
 ```
