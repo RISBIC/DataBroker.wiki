@@ -2,7 +2,7 @@
 
 ## Prerequisite
 
-Before continuing, please follow the guide below to set up Postgres database and set up for WildFly or JBossAS:
+Before continuing, please follow the guide below to set up PostgreSQL database and set up for WildFly or JBossAS:
 
 * [PostgreSQL Setup for DataBroker and WebPortal](PostgreSQL Setup for DataBroker and WebPortal)
 * [JBossAS Setup for DataBroker and WebPortal](JBossAS Setup for DataBroker and WebPortal)
