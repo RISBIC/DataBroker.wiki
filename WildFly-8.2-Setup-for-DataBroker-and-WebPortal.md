@@ -18,7 +18,7 @@ Before continuing, please follow the guide below to set up Postgres database:
   ```
 
 2. Setup JBoss Home
-  
+
   N.B. If you skipped 1. Change this to the directory of your WildFly installation.
   ```bash
   export JBOSS_HOME=/opt/wildfly-8.2.0.Final
@@ -34,7 +34,7 @@ Before continuing, please follow the guide below to set up Postgres database:
 4. Create module.xml for postgres resource.
 
   ```bash
-  cat > $JBOSS_HOME/modules/system/layers/base/org/postgresql/main/module.xml <<'_EOF' 
+  cat > $JBOSS_HOME/modules/system/layers/base/org/postgresql/main/module.xml <<'_EOF'
   <?xml version="1.0" encoding="UTF-8"?>
   <module xmlns="urn:jboss:module:1.0" name="org.postgresql">
       <resources>
@@ -45,7 +45,7 @@ Before continuing, please follow the guide below to set up Postgres database:
   _EOF
   ```
 
-5. Add the following datasources and driver to the standalone config file:   
+5. Add the following datasources and driver to the standalone config file:
 
   Add the XML Content Below to datasources and drivers section of the standalone xml file:
   ```bash
