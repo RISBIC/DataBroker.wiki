@@ -6,7 +6,7 @@ Use this guide to setup the DataBroker and WebPortal on JBossAS-7.1.1
 
 ## Prerequisite
 
-Before continuing, please follow the guide below to set up Postgres database:
+Before continuing, please follow the guide below to set up PostgreSQL database:
 
 * [PostgreSQL Setup for DataBroker and WebPortal](PostgreSQL Setup for DataBroker and WebPortal)
 
