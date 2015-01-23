@@ -42,19 +42,13 @@ Before continuing, please follow the guide below to set up Postgres database:
   ```bash
   bin/add-user.sh
   ```
-4. Create a data source `PostgrSQLDS` by adding to a 'standalone/configuration/standalone-full.xml' the following sections (replacing `your username` and `your password`):
+4. Create a data source `PostgrSQLDS` by adding to a 'standalone/configuration/standalone-full.xml' the following sections (replacing `your username`, `your password` and `your database`):
 
   ```xml
                 <xa-datasource jndi-name="java:jboss/datasources/PostgreSQLDS" pool-name="Metadata" use-ccm="false">
-                    <xa-datasource-property name="ServerName">
-                        localhost
-                    </xa-datasource-property>
-                    <xa-datasource-property name="PortNumber">
-                        5432
-                    </xa-datasource-property>
-                    <xa-datasource-property name="DatabaseName">
-                        metadata
-                    </xa-datasource-property>
+                    <xa-datasource-property name="ServerName">localhost</xa-datasource-property>
+                    <xa-datasource-property name="PortNumber">5432</xa-datasource-property>
+                    <xa-datasource-property name="DatabaseName">your database</xa-datasource-property>
                     <driver>postgresql</driver>
                     <xa-pool>
                         <is-same-rm-override>false</is-same-rm-override>
