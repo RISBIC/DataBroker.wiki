@@ -6,7 +6,8 @@ Before continuing, please follow the guide below to set up Postgres database and
 
 * [PostgreSQL Setup for DataBroker and WebPortal](PostgreSQL Setup for DataBroker and WebPortal)
 * [JBossAS Setup for DataBroker and WebPortal](JBossAS Setup for DataBroker and WebPortal)
-* [WildFly Setup for DataBroker and WebPortal](WildFly Setup for DataBroker and WebPortal)
+* [WildFly 8.1 Setup for DataBroker and WebPortal](WildFly 8.1 Setup for DataBroker and WebPortal)
+* [WildFly 8.2 Setup for DataBroker and WebPortal](WildFly 8.2 Setup for DataBroker and WebPortal)
 
 ## On Wildfly
 
@@ -37,6 +38,6 @@ Ensure that the commented out parts of the file `pom.xml`, `control-ws/pom.xml`,
 Build and deploy the DataBroker and WebPortal:
 
 ```bash
-mvn -Dwildfly.username="my username" -Dwildfly.password="my password" \
+mvn -Dwildfly.username="my username" -Djboss-as.password="my password" \
     -Dwildfly.hostname="my hostname" -P jbossas clean install
 ```

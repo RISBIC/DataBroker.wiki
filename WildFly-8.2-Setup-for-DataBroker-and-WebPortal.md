@@ -1,6 +1,6 @@
 # DataBroker + WebPortal on WildFly 8.
 
-Use this guide to setup the DataBroker and WebPortal on WildFly 8.
+Use this guide to setup the DataBroker and WebPortal on WildFly 8.2.
 
 ## Prerequisite
 Before continuing, please follow the guide below to set up Postgres database:
@@ -12,21 +12,21 @@ Before continuing, please follow the guide below to set up Postgres database:
 1. Download WildFly, Unzip (Skip this step if you already have WildFly installed)
   ```bash
   cd /opt/
-  wget http://download.jboss.org/wildfly/8.1.0.Final/wildfly-8.1.0.Final.zip
-  unzip wildfly-8.1.0.Final.zip
-  rm -f wildfly-8.1.0.Final.zip
+  wget http://download.jboss.org/wildfly/8.2.0.Final/wildfly-8.2.0.Final.zip
+  unzip wildfly-8.2.0.Final.zip
+  rm -f wildfly-8.2.0.Final.zip
   ```
 
 2. Setup JBoss Home
   
   N.B. If you skipped 1. Change this to the directory of your WildFly installation.
   ```bash
-  export JBOSS_HOME=/opt/wildfly-8.1.0.Final
+  export JBOSS_HOME=/opt/wildfly-8.2.0.Final
   ```
 
 3. Setup Postgresql Data Source
   ```bash
-  mkdir -p $JBOSS_HOME/modules/org/postgresql/main
+  mkdir -p $JBOSS_HOME/modules/system/layers/base/org/postgresql/main
   cd $JBOSS_HOME/modules/org/postgresql/main
   wget http://jdbc.postgresql.org/download/postgresql-9.3-1101.jdbc3.jar
   ```
@@ -34,7 +34,7 @@ Before continuing, please follow the guide below to set up Postgres database:
 4. Create module.xml for postgres resource.
 
   ```bash
-  cat > $JBOSS_HOME/modules/org/postgresql/main/module.xml <<'_EOF' 
+  cat > $JBOSS_HOME/modules/system/layers/base/org/postgresql/main/module.xml <<'_EOF' 
   <?xml version="1.0" encoding="UTF-8"?>
   <module xmlns="urn:jboss:module:1.0" name="org.postgresql">
       <resources>
