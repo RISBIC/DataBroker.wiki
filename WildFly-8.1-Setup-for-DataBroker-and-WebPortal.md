@@ -28,7 +28,7 @@ Before continuing, please follow the guide below to set up Postgres database:
   ```bash
   mkdir -p $JBOSS_HOME/modules/org/postgresql/main
   cd $JBOSS_HOME/modules/org/postgresql/main
-  wget http://jdbc.postgresql.org/download/postgresql-9.3-1101.jdbc3.jar
+  wget http://jdbc.postgresql.org/download/postgresql-9.2-1004.jdbc4.jar
   ```
 
 4. Create module.xml for postgres resource.
@@ -38,7 +38,7 @@ Before continuing, please follow the guide below to set up Postgres database:
   <?xml version="1.0" encoding="UTF-8"?>
   <module xmlns="urn:jboss:module:1.0" name="org.postgresql">
       <resources>
-          <resource-root path="postgresql-9.3-1101.jdbc3.jar"/>
+          <resource-root path="postgresql-9.2-1004.jdbc4.jar"/>
       </resources>
       <dependencies><module name="javax.api"/></dependencies>
   </module>
@@ -60,7 +60,7 @@ Before continuing, please follow the guide below to set up Postgres database:
                 <datasource jndi-name="java:jboss/datasources/PostgreSQLDS" pool-name="PostgresDS">
                     <connection-url>jdbc:postgresql://localhost:5432/databroker</connection-url>
                     <driver-class>org.postgresql.Driver</driver-class>
-                    <driver>postgresql-jdbc3</driver>
+                    <driver>postgresql-jdbc4</driver>
                     <pool>
                         <min-pool-size>2</min-pool-size>
                         <max-pool-size>20</max-pool-size>
@@ -77,7 +77,7 @@ Before continuing, please follow the guide below to set up Postgres database:
   ```
 
   ```xml
-                    <driver name="postgresql-jdbc3" module="org.postgresql"/>
+                    <driver name="postgresql-jdbc4" module="org.postgresql"/>
   ```
 
 6. Create a realm `DataBrokerWebPortalRealm` by adding to standalone xml file `$JBOSS_HOME/standalone/configuration/standalone.xml` the following sections:
