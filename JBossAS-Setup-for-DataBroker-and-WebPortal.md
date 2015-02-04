@@ -19,7 +19,7 @@ Before continuing, please follow the guide below to set up PostgreSQL database:
 
   <module xmlns="urn:jboss:module:1.1" name="org.postgresql">
       <resources>
-          <resource-root path="postgresql-9.2-1003.jdbc4.jar"/>
+          <resource-root path="postgresql-9.2-1004.jdbc4.jar"/>
       </resources>
       <dependencies>
           <module name="javax.api"/>
@@ -29,12 +29,12 @@ Before continuing, please follow the guide below to set up PostgreSQL database:
   </module>
   ```
 
-2. Get and copy `postgresql-9.2-1003.jdbc4.jar` to `modules/org/postgresql/main`:
+2. Get and copy `postgresql-9.2-1004.jdbc4.jar` to `modules/org/postgresql/main`:
 
   ```bash
   mkdir -p $JBOSS_HOME/modules/org/postgresql/main
   cd $JBOSS_HOME/modules/org/postgresql/main
-  wget http://jdbc.postgresql.org/download/postgresql-9.2-1003.jdbc4.jar
+  wget http://jdbc.postgresql.org/download/postgresql-9.2-1004.jdbc4.jar
   ```
 
 3. Create 'Management User' by running:
