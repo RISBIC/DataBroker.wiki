@@ -60,7 +60,7 @@ Before continuing, please follow the guide below to set up Postgres database:
                 <datasource jndi-name="java:jboss/datasources/PostgreSQLDS" pool-name="PostgresDS">
                     <connection-url>jdbc:postgresql://localhost:5432/databroker</connection-url>
                     <driver-class>org.postgresql.Driver</driver-class>
-                    <driver>postgresql-jdbc4</driver>
+                    <driver>postgresql-jdbc3</driver>
                     <pool>
                         <min-pool-size>2</min-pool-size>
                         <max-pool-size>20</max-pool-size>
@@ -77,7 +77,7 @@ Before continuing, please follow the guide below to set up Postgres database:
   ```
 
   ```xml
-                    <driver name="postgresql-jdbc4" module="org.postgresql"/>
+                    <driver name="postgresql-jdbc3" module="org.postgresql"/>
   ```
 
 6. Create a realm `DataBrokerWebPortalRealm` by adding to standalone xml file `$JBOSS_HOME/standalone/configuration/standalone.xml` the following sections:
